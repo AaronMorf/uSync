@@ -25,6 +25,7 @@ namespace uSync.Core.Dependency
         public static int ContentTypes = 500;
         public static int MediaTypes = 600;
         public static int MemberTypes = 700;
+        public static int MemberGroups = 710;
 
         public static int Macros = 800;
 

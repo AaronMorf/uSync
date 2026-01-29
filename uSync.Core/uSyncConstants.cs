@@ -45,6 +45,7 @@ namespace uSync.Core
             public const string MediaType = "MediaType";
             public const string DataType = "DataType";
             public const string MemberType = "MemberType";
+            public const string MemberGroup = "MemberGroup";
             public const string Template = "Template";
             public const string Macro = "Macro";
             public const string Language = "Language";

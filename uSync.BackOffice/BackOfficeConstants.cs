@@ -74,6 +74,8 @@ namespace uSync.BackOffice
             /// </summary>
             public const int MemberTypes = USYNC_RESERVED_LOWER + 45;
 
+            public const int MemberGroups = USYNC_RESERVED_LOWER + 46;
+
             /// <summary>
             /// Languages priority
             /// </summary>
@@ -238,6 +240,11 @@ namespace uSync.BackOffice
             /// MemberTypeHandler Name
             /// </summary>
             public const string MemberTypeHandler = "MemberTypeHandler";
+
+			/// <summary>
+			/// MemberGroupHandler Name
+			/// </summary>
+			public const string MemberGroupHandler = "MemberGroupHandler";
 
             /// <summary>
             /// RelationTypeHandler Name

@@ -20,7 +20,7 @@
 		<Delete Files="@(FilesToDelete)" />
 		
 		<Message Importance="high" Text="&gt;&gt;&gt; Building minified scripts [$(PackageVersion)]" />
-		<Exec Command="gulp minify --release $(PackageVersion)" />
+		<!--<Exec Command="gulp minify - -release $(PackageVersion)" />-->
 	</Target>
 
 	<ItemGroup>

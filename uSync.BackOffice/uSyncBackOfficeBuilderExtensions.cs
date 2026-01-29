@@ -1,17 +1,15 @@
-﻿using System;
-using System.Linq;
-
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-
+using System;
+using System.Linq;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.DependencyInjection;
+using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Notifications;
 using Umbraco.Cms.Web.BackOffice.Authorization;
 using Umbraco.Cms.Web.Common.ApplicationBuilder;
-
 using uSync.BackOffice.Authorization;
 using uSync.BackOffice.Boot;
 using uSync.BackOffice.Cache;
@@ -187,7 +185,10 @@ namespace uSync.BackOffice
                 .AddNotificationHandler<MemberTypeDeletingNotification, MemberTypeHandler>()
                 .AddNotificationHandler<MemberTypeMovingNotification, MemberTypeHandler>()
 
-                .AddNotificationHandler<DataTypeSavingNotification, DataTypeHandler>()
+				.AddNotificationHandler<MemberGroupSavingNotification, MemberGroupHandler>()
+				.AddNotificationHandler<MemberGroupDeletingNotification, MemberGroupHandler>()
+
+				.AddNotificationHandler<DataTypeSavingNotification, DataTypeHandler>()
                 .AddNotificationHandler<DataTypeDeletingNotification, DataTypeHandler>()
                 .AddNotificationHandler<DataTypeMovingNotification, DataTypeHandler>()
 
@@ -225,6 +226,9 @@ namespace uSync.BackOffice
             builder.AddNotificationHandler<MediaDeletedNotification, MediaHandler>();
             builder.AddNotificationHandler<MediaMovedNotification, MediaHandler>();
             builder.AddNotificationHandler<MediaMovedToRecycleBinNotification, MediaHandler>();
+
+            builder.AddNotificationHandler<MemberGroupSavedNotification, MemberGroupHandler>();
+            builder.AddNotificationHandler<MemberGroupDeletedNotification, MemberGroupHandler>();
 
             builder.AddNotificationHandler<DomainSavedNotification, DomainHandler>();
             builder.AddNotificationHandler<DomainDeletedNotification, DomainHandler>();
