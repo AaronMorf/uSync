@@ -160,12 +160,15 @@ namespace uSync.Core.Serialization.Serializers
             var cultures = options.GetCultures();
 
             var title = new XElement("NodeName", new XAttribute("Default", item.Name));
-            foreach (var culture in item.AvailableCultures.OrderBy(x => x))
+            if (item.ContentType.VariesByCulture())
             {
-                if (cultures.IsValidOrBlank(culture))
+                foreach (var culture in item.AvailableCultures.OrderBy(x => x))
                 {
-                    title.Add(new XElement(uSyncConstants.Xml.Name, item.GetCultureName(culture),
-                        new XAttribute("Culture", culture)));
+                    if (cultures.IsValidOrBlank(culture))
+                    {
+                        title.Add(new XElement(uSyncConstants.Xml.Name, item.GetCultureName(culture),
+                            new XAttribute("Culture", culture)));
+                    }
                 }
             }
             info.Add(title);
@@ -457,7 +460,7 @@ namespace uSync.Core.Serialization.Serializers
                 item.Name = name;
             }
 
-            if (nameNode.HasElements)
+            if (nameNode.HasElements && item.ContentType.VariesByCulture())
             {
                 var activeCultures = options.GetDeserializedCultures(node);
 

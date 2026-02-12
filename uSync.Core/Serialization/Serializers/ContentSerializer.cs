@@ -103,12 +103,15 @@ namespace uSync.Core.Serialization.Serializers
             // dealing with cultures it isn't used. 
             published.Add(new XAttribute("Default", item.Published));
 
-            foreach (var culture in item.AvailableCultures.OrderBy(x => x))
+            if (item.ContentType.VariesByCulture())
             {
-                if (activeCultures.IsValid(culture))
+                foreach (var culture in item.AvailableCultures.OrderBy(x => x))
                 {
-                    published.Add(new XElement("Published", item.IsCulturePublished(culture),
-                        new XAttribute("Culture", culture)));
+                    if (activeCultures.IsValid(culture))
+                    {
+                        published.Add(new XElement("Published", item.IsCulturePublished(culture),
+                            new XAttribute("Culture", culture)));
+                    }
                 }
             }
             return published;
@@ -445,7 +448,7 @@ namespace uSync.Core.Serialization.Serializers
             {
                 var schedules = GetSchedules(node.Element("Info")?.Element("Schedule"));
 
-                if (publishedNode.HasElements)
+                if (publishedNode.HasElements && item.ContentType.VariesByCulture())
                 {
                     // culture based publishing.
                     var cultures = options.GetDeserializedCultures(node);
