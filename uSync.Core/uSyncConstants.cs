@@ -13,6 +13,10 @@ namespace uSync.Core
         public static class Xml
         {
             public const string Key = "Key";
+            public const string Username = "Username";
+            public const string Email = "Email";
+            public const string RawPassword = "RawPassword";
+            public const string Approved = "Approved";
             public const string Alias = "Alias";
             public const string Level = "Level";
             public const string Change = "Change";
