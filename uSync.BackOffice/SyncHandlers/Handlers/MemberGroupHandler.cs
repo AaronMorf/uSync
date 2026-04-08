@@ -49,6 +49,7 @@ namespace uSync.BackOffice.SyncHandlers.Handlers
 		{
 			this.memberGroupService = memberGroupService;
 		}
+		public override string Group => "Members";
 
 		/// <inheritdoc/>
 		public override IEnumerable<uSyncAction> ExportAll(string folder, HandlerSettings config, SyncUpdateCallback callback)
